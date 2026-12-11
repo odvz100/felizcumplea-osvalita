@@ -197,6 +197,65 @@
   .btn:hover{transform:translateY(-2px)}
   #wish{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--rose-dark);min-height:3.5rem;margin-top:1.4rem}
 
+  /* ---------- Reel ---------- */
+  .reel-section{background:linear-gradient(180deg,var(--cream),#fbe9ec 50%,var(--cream))}
+  .reel{
+    position:relative;width:min(420px,100%);aspect-ratio:9/16;margin:0 auto;border-radius:26px;overflow:hidden;
+    background:#1c0d15;box-shadow:0 30px 70px rgba(58,29,44,.35);user-select:none;-webkit-user-select:none;
+    touch-action:manipulation;
+  }
+  .reel.full{position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;z-index:80;margin:0}
+  .reel.full .stage{max-width:calc(100vh * 9 / 16);margin:0 auto}
+  .stage{position:absolute;inset:0}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;overflow:hidden;background:#1c0d15}
+  .slide.on{opacity:1}
+  .slide .bgblur{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px) brightness(.6) saturate(1.2)}
+  .slide .main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb1 linear forwards}
+  .slide.land .main{object-fit:contain}
+  .slide.alt .main{animation-name:kb2}
+  .slide video.main{animation:none;object-fit:contain}
+  @keyframes kb1{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+  @keyframes kb2{from{transform:scale(1.14) translate(2%,1%)}to{transform:scale(1.02)}}
+  .reel.paused .main{animation-play-state:paused}
+  .slide.text{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.6rem;color:#fff;
+    background:radial-gradient(circle at 30% 20%,#e0607e 0%,#8c2f52 45%,#3a1d2c 100%)}
+  .slide.text h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.05;animation:pop 1s ease both}
+  .slide.text h3 span{display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:.5em;color:#ffd3dd;margin-top:.6rem}
+  .slide.text .msg{font-size:1.08rem;line-height:1.6;max-height:70%;overflow:auto;animation:pop 1.2s ease .3s both}
+  .slide.text .msg p{margin-bottom:.8rem}
+  .slide.text .msg .sign{font-family:'Great Vibes',cursive;font-size:2rem;color:#ffd3dd}
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+  .bars{position:absolute;top:12px;left:10px;right:10px;display:flex;gap:2px;z-index:5}
+  .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+  .bars i b{display:block;height:100%;width:0;background:#fff}
+  .reel-top{position:absolute;top:24px;left:12px;right:12px;z-index:5;display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:700;font-size:.9rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .reel-top .av{width:32px;height:32px;border-radius:50%;background:url('fotos/8.jpg') center/cover;border:2px solid #fff}
+  .reel-top .sp{flex:1}
+  .rbtn{background:rgba(0,0,0,.3);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;backdrop-filter:blur(6px);display:grid;place-items:center}
+  .reel-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:4rem 1.2rem 1.6rem;color:#fff;text-align:center;
+    font-family:'Great Vibes',cursive;font-size:2.1rem;line-height:1.1;background:linear-gradient(transparent,rgba(20,8,14,.75));
+    transition:opacity .4s;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .reel-cap:empty{opacity:0}
+  .tapzone{position:absolute;top:70px;bottom:0;z-index:3;cursor:pointer}
+  .tz-prev{left:0;width:33%}.tz-next{right:0;width:67%}
+  .reel-start{
+    position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;
+    background:linear-gradient(rgba(58,29,44,.25),rgba(58,29,44,.7)),url('fotos/7.jpg') center/cover;color:#fff;cursor:pointer;border:none;width:100%;font:inherit
+  }
+  .reel-start .play{width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;
+    box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:ring 2s infinite}
+  .reel-start .play::after{content:"";border-left:26px solid var(--rose-dark);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+  .reel-start span{font-family:'Great Vibes',cursive;font-size:2.4rem;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  @keyframes ring{70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .reel-start[hidden],.rbtn[hidden]{display:none}
+  .reel-end{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:2.5rem;pointer-events:none}
+  .reel-end.show{display:flex}
+  .reel-end .btn{pointer-events:auto}
+  .reel-hint{text-align:center;margin-top:1rem;font-size:.9rem;opacity:.75}
+
+  /* ---------- Tu mensaje ---------- */
+  .mensaje-placeholder{border:2px dashed var(--rose);border-radius:8px;padding:0 .6rem;background:rgba(224,96,126,.06)}
+
   footer{text-align:center;padding:3rem 1rem 4rem;background:var(--blush);font-family:'Great Vibes',cursive;font-size:2rem;color:var(--rose-dark);position:relative;z-index:2}
 
   /* ---------- Lightbox ---------- */
@@ -256,9 +315,33 @@
     <small>hoy es tu día</small>
     <h1>Feliz cumpleaños<span>mi Osvalita</span></h1>
     <p class="sub">Hoy el mundo celebra el día en que llegó la persona más linda que conozco. Esta página es solo para ti. 💕</p>
-    <a href="#momentos" class="scroll-hint">VER NUESTROS MOMENTOS ↓</a>
+    <a href="#reel" class="scroll-hint">VER NUESTRO REEL ▶</a>
   </div>
 </header>
+
+<!-- Reel -->
+<section id="reel" class="reel-section">
+  <div class="title reveal">
+    <p>dale play</p>
+    <h2>Nuestro reel</h2>
+  </div>
+  <div class="reel" id="reelBox">
+    <div class="stage" id="stage"></div>
+    <div class="bars" id="bars"></div>
+    <div class="reel-top">
+      <div class="av"></div><span>nosotros 💞</span><span class="sp"></span>
+      <button class="rbtn" id="rPause" aria-label="Pausar">❚❚</button>
+      <button class="rbtn" id="rSound" aria-label="Sonido" hidden>🔊</button>
+      <button class="rbtn" id="rFull" aria-label="Pantalla completa">⤢</button>
+    </div>
+    <div class="tapzone tz-prev" id="tzPrev"></div>
+    <div class="tapzone tz-next" id="tzNext"></div>
+    <div class="reel-cap" id="reelCap"></div>
+    <div class="reel-end" id="reelEnd"><button class="btn" id="rAgain">Ver de nuevo ↺</button></div>
+    <button class="reel-start" id="reelStart" aria-label="Reproducir reel"><div class="play"></div><span>Tú y yo 💞</span></button>
+  </div>
+  <p class="reel-hint">Toca a la derecha para avanzar, a la izquierda para volver</p>
+</section>
 
 <!-- Números -->
 <section>
@@ -283,14 +366,24 @@
   <div class="gallery" id="gallery"></div>
 </section>
 
-<!-- Carta -->
-<section>
+<!-- Tu mensaje -->
+<section id="tu-mensaje">
+  <div class="title reveal">
+    <p>de mí para ti</p>
+    <h2>Unas palabras</h2>
+  </div>
   <div class="letter-wrap reveal">
     <div class="paper">
       <h3>Mi amor,</h3>
-      <p>Feliz cumpleaños a la mujer que hace que cualquier día sea especial. Contigo, un café se vuelve una cita, un ascensor se vuelve una sesión de fotos y una duna se vuelve el mejor atardecer de mi vida.</p>
-      <p>Gracias por cada viaje, cada risa, cada comida compartida y cada abrazo. Gracias por ser mi compañera, mi casa y mi aventura favorita. Me encanta verte feliz, y hoy quiero que lo seas más que nunca.</p>
-      <p>Que este nuevo año te traiga todo lo que sueñas. Y que me tengas a mí al lado para celebrarlo, siempre.</p>
+      <!-- ✏️✏️✏️ ESCRIBE TU MENSAJE AQUÍ ✏️✏️✏️
+           Cada párrafo va entre <p> y </p>. Puedes agregar o quitar párrafos.
+           Este mismo texto aparece también al final del reel.
+           Cuando lo escribas, borra  class="mensaje-placeholder"  para quitar el borde punteado. -->
+      <div class="mensaje-texto mensaje-placeholder">
+        <p>Aquí va tu mensaje… ✏️</p>
+        <p>(Escríbelo en el archivo index.html, buscando "ESCRIBE TU MENSAJE AQUÍ")</p>
+      </div>
+      <!-- ✏️✏️✏️ FIN DE TU MENSAJE ✏️✏️✏️ -->
       <p class="sign">Te amo ❤️</p>
     </div>
   </div>
@@ -360,6 +453,73 @@ const fotos = [
   ["fotos/17.jpg", "Huaca Pucllana de noche"],
   ["fotos/9.jpg",  "Atardeceres que no olvido"],
   ["fotos/20.jpg", "Y el gatito, obvio 🐱"],
+  ["fotos/27.jpg", "Una noche en el teatro 🎭"],
+  ["fotos/25.jpg", "Santiago a nuestros pies 🏔️"],
+  ["fotos/32.jpg", "Como una princesa 👑"],
+  ["fotos/39.jpg", "Parque del Amor 💘"],
+  ["fotos/21.jpg", "Otra selfie de ascensor 😌"],
+  ["fotos/38.jpg", "Brillando como siempre ✨"],
+  ["fotos/30.jpg", "Paseando por Miraflores 🌴"],
+  ["fotos/24.jpg", "Nuestra familia 💕"],
+  ["fotos/31.jpg", "Probándolo todo en Lima 😋"],
+  ["fotos/28.jpg", "Cerro San Cristóbal ☀️"],
+  ["fotos/34.jpg", "Haciendo amigos gatunos 🐈"],
+  ["fotos/37.jpg", "Noche de sushi 🍣"],
+  ["fotos/26.jpg", "Caminando junto al mar"],
+  ["fotos/36.jpg", "Con nuevos amigos 😂"],
+  ["fotos/33.jpg", "Circuito Mágico del Agua"],
+  ["fotos/22.jpg", "Agua, luces y tú"],
+  ["fotos/35.jpg", "Explorando la ciudad"],
+  ["fotos/29.jpg", "Noches tranquilas"],
+  ["fotos/23.jpg", "Pura magia"],
+  ["fotos/41.jpg", "El gatito supervisor 🐱"],
+  ["fotos/42.jpg", "Y este galán 😼"],
+];
+
+/* ====== Reel (edita el orden o los textos aquí) ======
+   - Foto:   { src: "fotos/x.jpg", texto: "..." }
+   - Video:  { tipo: "video", src: "videos/x.mp4", texto: "..." }   (mejor .mp4, corto y de menos de 25 MB)
+   - Música (opcional): sube una canción como "musica.mp3" a la carpeta principal y sonará sola. */
+const reel = [
+  { tipo: "titulo" },
+  { src: "fotos/8.jpg",  texto: "Mi persona favorita" },
+  { src: "fotos/7.jpg",  texto: "Subiendo dunas contigo" },
+  { src: "fotos/1.jpg",  texto: "Nuestras citas de siempre 🍟" },
+  { src: "fotos/10.jpg", texto: "Café con la más linda ☕" },
+  { src: "fotos/12.jpg", texto: "Selfies de ascensor…" },
+  { src: "fotos/21.jpg", texto: "…muchas selfies de ascensor 😌" },
+  { src: "fotos/14.jpg", texto: "Haciendo el tonto juntos 😎" },
+  { src: "fotos/6.jpg",  texto: "Viña, el mar y tú 🌊" },
+  { src: "fotos/25.jpg", texto: "Santiago a nuestros pies 🏔️" },
+  { src: "fotos/28.jpg", texto: "Cerro San Cristóbal ☀️" },
+  { src: "fotos/4.jpg",  texto: "Entre luces y faroles ✨" },
+  { src: "fotos/27.jpg", texto: "Una noche en el teatro 🎭" },
+  { src: "fotos/32.jpg", texto: "Como una princesa 👑" },
+  { src: "fotos/15.jpg", texto: "Y nos fuimos a Lima 🇵🇪" },
+  { src: "fotos/30.jpg", texto: "Paseando por Miraflores 🌴" },
+  { src: "fotos/39.jpg", texto: "Parque del Amor 💘" },
+  { src: "fotos/26.jpg", texto: "Caminando junto al mar" },
+  { src: "fotos/35.jpg", texto: "Explorando la ciudad" },
+  { src: "fotos/36.jpg", texto: "Con nuevos amigos 😂" },
+  { src: "fotos/31.jpg", texto: "Probándolo todo 😋" },
+  { src: "fotos/37.jpg", texto: "Noche de sushi 🍣" },
+  { src: "fotos/19.jpg", texto: "Mi sopera favorita 🍜" },
+  { src: "fotos/33.jpg", texto: "Circuito Mágico del Agua" },
+  { src: "fotos/38.jpg", texto: "Brillando como siempre ✨" },
+  { src: "fotos/16.jpg", texto: "Noches en Lima" },
+  { src: "fotos/17.jpg", texto: "Huaca Pucllana de noche" },
+  { src: "fotos/34.jpg", texto: "Haciendo amigos gatunos 🐈" },
+  { src: "fotos/2.jpg",  texto: "Tú y yo bajo las estrellas" },
+  { src: "fotos/3.jpg",  texto: "Besitos 💋" },
+  { src: "fotos/13.jpg", texto: "Almuerzos en familia 🍷" },
+  { src: "fotos/24.jpg", texto: "Nuestra familia 💕" },
+  { src: "fotos/18.jpg", texto: "Con la peque" },
+  { src: "fotos/41.jpg", texto: "El gatito supervisor 🐱" },
+  { src: "fotos/42.jpg", texto: "Y este galán 😼" },
+  { src: "fotos/20.jpg", texto: "Y el otro gatito, obvio" },
+  { src: "fotos/9.jpg",  texto: "Por muchos atardeceres más" },
+  { src: "fotos/11.jpg", texto: "De la mano, siempre" },
+  { tipo: "mensaje" },
 ];
 
 const razones = [
@@ -424,6 +584,131 @@ lb.addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   tx = null;
 });
+
+/* ====== Reel ====== */
+(() => {
+  const box = document.getElementById('reelBox'), stage = document.getElementById('stage');
+  const barsEl = document.getElementById('bars'), cap = document.getElementById('reelCap');
+  const startBtn = document.getElementById('reelStart'), endEl = document.getElementById('reelEnd');
+  const pauseBtn = document.getElementById('rPause'), soundBtn = document.getElementById('rSound');
+  const DUR = { foto: 3200, titulo: 3400, mensaje: 16000 };
+  const music = new Audio('musica.mp3');
+  let hasMusic = false, muted = false;
+  music.loop = true; music.preload = 'auto';
+  music.addEventListener('canplay', () => { hasMusic = true; soundBtn.hidden = false; }, { once: true });
+
+  reel.forEach(() => barsEl.insertAdjacentHTML('beforeend', '<i><b></b></i>'));
+  const bars = [...barsEl.querySelectorAll('b')];
+
+  let idx = -1, elapsed = 0, last = 0, paused = false, running = false, cur = null, vid = null;
+
+  function build(item, i){
+    const el = document.createElement('div');
+    el.className = 'slide' + (i % 2 ? ' alt' : '');
+    const tipo = item.tipo || 'foto';
+    if (tipo === 'titulo'){
+      el.classList.add('text');
+      el.innerHTML = '<h3>Feliz cumpleaños<span>mi Osvalita 💖</span></h3>';
+    } else if (tipo === 'mensaje'){
+      el.classList.add('text');
+      const txt = document.querySelector('#tu-mensaje .mensaje-texto');
+      el.innerHTML = '<div class="msg">' + txt.innerHTML + '<p class="sign">Te amo ❤️</p></div>';
+    } else if (tipo === 'video'){
+      el.innerHTML = '<video class="main" playsinline preload="auto"></video>';
+      vid = el.querySelector('video'); vid.src = item.src; vid.muted = muted;
+      vid.addEventListener('ended', () => go(idx + 1));
+      vid.addEventListener('error', () => go(idx + 1));
+      vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
+      music.volume = .12;
+    } else {
+      el.innerHTML = `<img class="bgblur" src="${item.src}" alt=""><img class="main" src="${item.src}" alt="">`;
+      const main = el.querySelector('.main');
+      main.style.animationDuration = (DUR.foto + 900) + 'ms';
+      const chk = () => { if (main.naturalWidth > main.naturalHeight) el.classList.add('land'); };
+      main.complete ? chk() : main.onload = chk;
+    }
+    return el;
+  }
+
+  function go(i){
+    if (vid){ vid.pause(); vid = null; music.volume = 1; }
+    if (i < 0) i = 0;
+    if (i >= reel.length){ finish(); return; }
+    idx = i; elapsed = 0;
+    const old = cur;
+    cur = build(reel[i], i);
+    stage.appendChild(cur);
+    requestAnimationFrame(() => cur.classList.add('on'));
+    if (old) setTimeout(() => old.remove(), 800);
+    cap.textContent = reel[i].texto || '';
+    bars.forEach((b, j) => b.style.width = j < i ? '100%' : '0');
+    const nx = reel[i + 1]; if (nx && (!nx.tipo || nx.tipo === 'foto')) new Image().src = nx.src;
+  }
+
+  function tick(t){
+    if (!running) return;
+    const dt = last ? t - last : 0; last = t;
+    if (!paused && idx >= 0){
+      const item = reel[idx], tipo = item.tipo || 'foto';
+      let p;
+      if (tipo === 'video'){ p = vid && vid.duration ? vid.currentTime / vid.duration : 0; }
+      else { elapsed += dt; p = elapsed / DUR[tipo]; }
+      bars[idx].style.width = Math.min(p, 1) * 100 + '%';
+      if (p >= 1 && tipo !== 'video') go(idx + 1);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function setPaused(v){
+    paused = v; box.classList.toggle('paused', v);
+    pauseBtn.textContent = v ? '▶' : '❚❚';
+    if (vid) v ? vid.pause() : vid.play().catch(() => {});
+    if (hasMusic && !muted) v ? music.pause() : music.play().catch(() => {});
+  }
+
+  function start(){
+    startBtn.hidden = true; endEl.classList.remove('show');
+    running = true; paused = false; box.classList.remove('paused'); pauseBtn.textContent = '❚❚';
+    last = 0; requestAnimationFrame(tick);
+    music.currentTime = 0; music.volume = 1;
+    if (!muted) music.play().then(() => { hasMusic = true; soundBtn.hidden = false; }).catch(() => {});
+    go(0);
+  }
+
+  function finish(){
+    running = false; idx = reel.length - 1;
+    bars.forEach(b => b.style.width = '100%');
+    endEl.classList.add('show');
+    if (typeof confetti === 'function') confetti(200);
+    let v = 1; const fade = setInterval(() => { v -= .05; if (v <= 0){ clearInterval(fade); music.pause(); } else music.volume = v; }, 120);
+  }
+
+  startBtn.onclick = start;
+  document.getElementById('rAgain').onclick = start;
+  document.getElementById('tzNext').onclick = () => running && go(idx + 1);
+  document.getElementById('tzPrev').onclick = () => running && go(idx - 1);
+  pauseBtn.onclick = () => running && setPaused(!paused);
+  soundBtn.onclick = () => {
+    muted = !muted; soundBtn.textContent = muted ? '🔇' : '🔊';
+    if (vid) vid.muted = muted;
+    muted ? music.pause() : (running && !paused && music.play().catch(() => {}));
+  };
+  const fullBtn = document.getElementById('rFull');
+  fullBtn.onclick = () => {
+    const f = box.classList.toggle('full');
+    document.body.style.overflow = f ? 'hidden' : '';
+    fullBtn.textContent = f ? '✕' : '⤢';
+  };
+  document.addEventListener('keydown', e => {
+    if (!box.classList.contains('full')) return;
+    if (e.key === 'Escape') fullBtn.click();
+    if (e.key === 'ArrowRight') go(idx + 1);
+    if (e.key === 'ArrowLeft') go(idx - 1);
+    if (e.key === ' '){ e.preventDefault(); setPaused(!paused); }
+  });
+  // Pausar si el reel sale de la pantalla
+  new IntersectionObserver(es => { if (running && !es[0].isIntersecting && !paused && !box.classList.contains('full')) setPaused(true); }, { threshold: .3 }).observe(box);
+})();
 
 /* ====== Aparecer al hacer scroll ====== */
 const io = new IntersectionObserver(es => es.forEach(e => {
